@@ -1,20 +1,20 @@
 {
-  "checked_at": "2026-12-30T20:47:04Z",
-  "mode": "http-only",
+  "checked_at": "2026-12-30T20:49:16Z",
+  "mode": "http+ffprobe",
   "include_geoblocked": false,
   "total_checked": 221,
-  "working": 174,
-  "geo_blocked": 22,
-  "broken": 25,
-  "kept": 174,
+  "working": 156,
+  "geo_blocked": 27,
+  "broken": 38,
+  "kept": 156,
   "groups": {
-    "Azerbaycan": 11,
-    "Digər Kanallar": 94,
-    "Idman": 5,
+    "Azerbaycan": 10,
+    "Digər Kanallar": 92,
+    "Idman": 2,
     "Musiqi": 14,
-    "Turkiye - Esas": 18,
-    "Usaq ve Senedli": 4,
-    "Xeber": 28
+    "Turkiye - Esas": 12,
+    "Usaq ve Senedli": 3,
+    "Xeber": 23
   },
   "updated_output": true
 }
