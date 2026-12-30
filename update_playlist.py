@@ -14,6 +14,7 @@ GROUP_ORDER = [
     "Turkiye - Esas",
     "Xeber",
     "Idman",
+    "Kino ve Eylence",
     "Usaq ve Senedli",
     "Musiqi",
     "Digər Kanallar",
@@ -52,6 +53,10 @@ MASTER_CHANNELS = {
     "now tv": {"name": "NOW TV", "group": "Turkiye - Esas", "tvg_id": "NowTV.tr", "matches": ["now tv", "nowtv", "fox tv", "fox hd", "now tr"]},
     "tv8": {"name": "TV8", "group": "Turkiye - Esas", "tvg_id": "TV8.tr", "matches": ["tv8", "tv8 hd"]},
     "trt 1": {"name": "TRT 1", "group": "Turkiye - Esas", "tvg_id": "TRT1.tr", "matches": ["trt 1", "trt1", "trt 1 hd"]},
+    "trt 2": {"name": "TRT 2", "group": "Turkiye - Esas", "tvg_id": "TRT2.tr", "matches": ["trt 2", "trt2"]},
+    "trt avaz": {"name": "TRT Avaz", "group": "Turkiye - Esas", "tvg_id": "TRTAvaz.tr", "matches": ["trt avaz", "trtavaz"]},
+    "trt turk": {"name": "TRT Türk", "group": "Turkiye - Esas", "tvg_id": "TRTTurk.tr", "matches": ["trt turk", "trtturk"]},
+    "teve2": {"name": "Teve2", "group": "Turkiye - Esas", "tvg_id": "Teve2.tr", "matches": ["teve2", "teve 2"]},
     "kanal 7": {"name": "Kanal 7", "group": "Turkiye - Esas", "tvg_id": "Kanal7.tr", "matches": ["kanal 7", "kanal7"]},
     "beyaz tv": {"name": "Beyaz TV", "group": "Turkiye - Esas", "tvg_id": "BeyazTV.tr", "matches": ["beyaz tv", "beyaztv"]},
     "euro star": {"name": "Euro Star (Star Avrupa)", "group": "Turkiye - Esas", "tvg_id": "EuroStar.tr", "matches": ["euro star", "eurostar", "star avrupa", "star tv europa"]},
@@ -69,6 +74,9 @@ MASTER_CHANNELS = {
     "ntv": {"name": "NTV", "group": "Xeber", "tvg_id": "NTV.tr", "matches": ["ntv tr", "ntv turkiye", "ntv"]},
     "sozcu tv": {"name": "Sözcü TV", "group": "Xeber", "tvg_id": "SozcuTV.tr", "matches": ["sozcu tv", "szc tv"]},
     "halk tv": {"name": "Halk TV", "group": "Xeber", "tvg_id": "HalkTV.tr", "matches": ["halk tv", "halktv"]},
+    "bloomberg ht": {"name": "Bloomberg HT", "group": "Xeber", "tvg_id": "BloombergHT.tr", "matches": ["bloomberg ht"]},
+    "tbmm tv": {"name": "TBMM TV", "group": "Xeber", "tvg_id": "TBMMTV.tr", "matches": ["tbmm tv"]},
+    "benguturk tv": {"name": "Bengütürk TV", "group": "Xeber", "tvg_id": "BenguturkTV.tr", "matches": ["benguturk tv", "benguturk"]},
 }
 
 BLOCKED_PAY_KEYWORDS = [
@@ -78,8 +86,10 @@ BLOCKED_PAY_KEYWORDS = [
 EXCLUDED_KEYWORDS = [
     "russia", "ru:", "ukraine", "ua:", "bulgaria", "poland",
     "iran", "persian", "farsi", ".ir/", "fx russia", "fox kids",
-    "catcast.tv",
+    "catcast.tv", "indiyskoye kino", "kinomix",
 ]
+
+CYRILLIC_PATTERN = re.compile(r"[\u0400-\u04FF]")
 
 DEFAULT_SOURCES = [
     "https://raw.githubusercontent.com/iptv-org/iptv/master/streams/az.m3u",
@@ -185,6 +195,9 @@ def classify_channel(channel_name: str, raw_group: str, stream_url: str):
     if any(ex in name_norm or ex in url_lower for ex in EXCLUDED_KEYWORDS):
         return None
 
+    if CYRILLIC_PATTERN.search(channel_name):
+        return None
+
     # 'CBC' yabancı haber kanalıyla (Canadian) çakışmasın; sadece URL/isim AZ ise alalım
     # Önce özel (daha uzun) eşleşmeler kontrol edilsin
     for key, data in MASTER_CHANNELS.items():
@@ -210,10 +223,22 @@ def classify_channel(channel_name: str, raw_group: str, stream_url: str):
     if any(k in group_norm or k in name_norm for k in ["xeber", "haber", "news"]):
         return "Xeber", channel_name, "", False
 
-    if any(k in group_norm or k in name_norm for k in ["usaq", "cocuk", "kids", "senedli", "belgesel", "documentary"]):
+    if any(
+        k in group_norm or k in name_norm
+        for k in ["usaq", "cocuk", "kids", "senedli", "belgesel", "documentary", "cartoon network", "zarok", "trt eba"]
+    ):
         return "Usaq ve Senedli", channel_name, "", False
 
-    if any(k in group_norm or k in name_norm for k in ["musiqi", "music", "muzik", "radyo", "radio"]):
+    if any(
+        k in group_norm or k in name_norm
+        for k in ["kino", "cinema", "sinema", "movie", "cine 1", "cine 5", "cine+"]
+    ):
+        return "Kino ve Eylence", channel_name, "", False
+
+    if any(
+        k in group_norm or k in name_norm
+        for k in ["musiqi", "music", "muzik", "radyo", "radio", "powerturk", "power tv"]
+    ):
         return "Musiqi", channel_name, "", False
 
     if "azerbaycan" in group_norm or "azerbaijan" in group_norm or re.search(r"\baz\b", group_norm):

@@ -8,11 +8,11 @@ on:
       include_geoblocked:
         description: 'HTTP 403/451 (muhtemel geo-blocked) kanalları da playlist.m3u içine ekle'
         required: false
-        default: 'false'
+        default: 'true'
         type: choice
         options:
-          - 'false'
           - 'true'
+          - 'false'
   push:
     branches:
       - main
@@ -50,23 +50,28 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ffmpeg
 
-      - name: Kaynakları topla ve temizle
-        run: python update_playlist.py --sources sources.txt --output playlist_all.m3u
+      - name: Kaynakları topla ve temizle (geçici aday liste)
+        run: python update_playlist.py --sources sources.txt --output candidates.m3u
 
-      - name: Çalışan yayınları doğrula
+      - name: Çalışan yayınları doğrula ve kırıkları sil
         run: |
+          INCLUDE_GEO="${{ github.event.inputs.include_geoblocked }}"
+          if [ -z "$INCLUDE_GEO" ]; then
+            INCLUDE_GEO="true"
+          fi
           EXTRA_ARGS=""
-          if [ "${{ github.event.inputs.include_geoblocked }}" = "true" ]; then
+          if [ "$INCLUDE_GEO" = "true" ]; then
             EXTRA_ARGS="--include-geoblocked"
           fi
           python iptv_validator.py \
-            --input playlist_all.m3u \
+            --input candidates.m3u \
             --output playlist.m3u \
             --report validation_report.json \
             --workers 12 \
             --timeout 6 \
             --min-working 5 \
             $EXTRA_ARGS
+          rm -f candidates.m3u
 
       - name: Özet raporunu göster
         run: |
@@ -78,7 +83,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add playlist.m3u playlist_all.m3u validation_report.json
+          git add playlist.m3u validation_report.json
           if git diff --cached --quiet; then
             echo "Değişiklik yok, commit atlanıyor."
           else

@@ -278,6 +278,7 @@ def validate_and_update_playlist(
     ]
 
     group_counts = Counter(r["group"] for r in kept)
+    geo_names = sorted({r["name"] for r in geo_blocked if r["name"]})
     report = {
         "checked_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "mode": mode,
@@ -285,9 +286,10 @@ def validate_and_update_playlist(
         "total_checked": len(ordered),
         "working": len(working),
         "geo_blocked": len(geo_blocked),
-        "broken": len(broken),
+        "broken_removed": len(broken),
         "kept": len(kept),
         "groups": dict(sorted(group_counts.items())),
+        "geo_blocked_channels": geo_names,
         "updated_output": False,
     }
 
