@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-30T20:47:04Z",
+  "mode": "http-only",
+  "include_geoblocked": false,
+  "total_checked": 221,
+  "working": 174,
+  "geo_blocked": 22,
+  "broken": 25,
+  "kept": 174,
+  "groups": {
+    "Azerbaycan": 11,
+    "Digər Kanallar": 94,
+    "Idman": 5,
+    "Musiqi": 14,
+    "Turkiye - Esas": 18,
+    "Usaq ve Senedli": 4,
+    "Xeber": 28
+  },
+  "updated_output": true
+}

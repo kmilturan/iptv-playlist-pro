@@ -1,0 +1,88 @@
+name: Auto Update & Validate IPTV Playlist
+
+on:
+  schedule:
+    - cron: '0 */3 * * *' # Her 3 saatte bir otomatik günceller ve doğrular
+  workflow_dispatch:
+    inputs:
+      include_geoblocked:
+        description: 'HTTP 403/451 (muhtemel geo-blocked) kanalları da playlist.m3u içine ekle'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
+  push:
+    branches:
+      - main
+    paths:
+      - 'update_playlist.py'
+      - 'iptv_validator.py'
+      - 'sources.txt'
+      - '.github/workflows/autoupdate.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iptv-playlist-update
+  cancel-in-progress: false
+
+jobs:
+  update-and-validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: FFmpeg (ffprobe) kur
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Kaynakları topla ve temizle
+        run: python update_playlist.py --sources sources.txt --output playlist_all.m3u
+
+      - name: Çalışan yayınları doğrula
+        run: |
+          EXTRA_ARGS=""
+          if [ "${{ github.event.inputs.include_geoblocked }}" = "true" ]; then
+            EXTRA_ARGS="--include-geoblocked"
+          fi
+          python iptv_validator.py \
+            --input playlist_all.m3u \
+            --output playlist.m3u \
+            --report validation_report.json \
+            --workers 12 \
+            --timeout 6 \
+            --min-working 5 \
+            $EXTRA_ARGS
+
+      - name: Özet raporunu göster
+        run: |
+          if [ -f validation_report.json ]; then
+            cat validation_report.json
+          fi
+
+      - name: Değişiklikleri güvenli şekilde gönder
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add playlist.m3u playlist_all.m3u validation_report.json
+          if git diff --cached --quiet; then
+            echo "Değişiklik yok, commit atlanıyor."
+          else
+            git commit -m "Auto update & validate playlist [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi
