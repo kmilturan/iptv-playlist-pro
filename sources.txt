@@ -1,5 +1,6 @@
 # Azerbaycan ve Türkiye IPTV M3U kaynakları
 # Her satıra bir URL ekleyin; # ile başlayan satırlar yok sayılır.
+https://raw.githubusercontent.com/mammadow/az-tr-iptv/refs/heads/main/dist/playlist.m3u
 https://dearbulut.github.io/iptv/playlists/language/aze.m3u
 https://iptv-org.github.io/iptv/languages/aze.m3u
 https://dearbulut.github.io/iptv/playlists/country/tr.m3u
