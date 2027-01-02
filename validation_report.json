@@ -1,21 +1,21 @@
 {
-  "checked_at": "2027-01-02T09:57:47Z",
+  "checked_at": "2027-01-02T18:06:24Z",
   "mode": "http+ffprobe",
   "include_geoblocked": true,
   "total_checked": 256,
-  "working": 172,
-  "geo_blocked": 38,
-  "broken_removed": 46,
-  "kept": 210,
+  "working": 155,
+  "geo_blocked": 39,
+  "broken_removed": 62,
+  "kept": 194,
   "groups": {
     "Azerbaycan": 27,
-    "Digər Kanallar": 76,
+    "Digər Kanallar": 69,
     "Idman": 6,
     "Kino ve Eylence": 11,
     "Musiqi": 17,
-    "Turkiye - Esas": 30,
-    "Usaq ve Senedli": 7,
-    "Xeber": 36
+    "Turkiye - Esas": 23,
+    "Usaq ve Senedli": 6,
+    "Xeber": 35
   },
   "geo_blocked_channels": [
     "A News (1080p)",
@@ -47,6 +47,7 @@
     "Sözcü TV",
     "Səs TV",
     "TLC",
+    "TRT 2",
     "TRT Belgesel (720p)",
     "TRT Spor",
     "TV100",
