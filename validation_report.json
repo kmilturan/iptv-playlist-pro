@@ -1,21 +1,21 @@
 {
-  "checked_at": "2027-01-02T01:51:15Z",
+  "checked_at": "2027-01-02T09:57:47Z",
   "mode": "http+ffprobe",
   "include_geoblocked": true,
-  "total_checked": 253,
-  "working": 175,
+  "total_checked": 256,
+  "working": 172,
   "geo_blocked": 38,
-  "broken_removed": 40,
-  "kept": 213,
+  "broken_removed": 46,
+  "kept": 210,
   "groups": {
     "Azerbaycan": 27,
-    "Digər Kanallar": 77,
+    "Digər Kanallar": 76,
     "Idman": 6,
     "Kino ve Eylence": 11,
-    "Musiqi": 18,
-    "Turkiye - Esas": 31,
-    "Usaq ve Senedli": 8,
-    "Xeber": 35
+    "Musiqi": 17,
+    "Turkiye - Esas": 30,
+    "Usaq ve Senedli": 7,
+    "Xeber": 36
   },
   "geo_blocked_channels": [
     "A News (1080p)",
